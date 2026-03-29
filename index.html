@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阿段单片机 - 专业单片机定制开发 | 阿段工作室</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme:{
+    extend:{
+      colors:{
+        main:'#0F385E',
+        blue:'#1890ff'
+      }
+    }
+  }
+}
+</script>
+<style>
+.filter-active{background:#0F385E;color:#fff;}
+.card-hover:hover{transform:translateY(-8px);box-shadow:0 10px 30px #00000018;}
+html{scroll-behavior: smooth;}
+</style>
+</head>
+<body class="bg-gray-100 text-gray-700">
+
+<!--导航-->
+<nav class="fixed w-full top-0 z-50 bg-main shadow">
+  <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+    <div class="text-white text-xl font-bold">
+      <i class="fa fa-microchip mr-2"></i>阿段单片机 | 阿段工作室
+    </div>
+    <div class="hidden md:flex space-x-6">
+      <a href="#home" class="text-white hover:text-blue">首页</a>
+      <a href="#works" class="text-white hover:text-blue">案例作品</a>
+      <a href="#service" class="text-white hover:text-blue">服务范围</a>
+      <a href="#about" class="text-white hover:text-blue">关于我们</a>
+      <a href="#contact" class="text-white hover:text-blue">接单联系</a>
+    </div>
+  </div>
+</nav>
+
+<!--横幅-->
+<section id="home" class="pt-24 bg-gradient-to-r from-main to-blue text-white py-16 text-center">
+  <h1 class="text-[clamp(1.8rem,4vw,2.8rem)] font-bold mb-4">
+    阿段单片机 · 专业软硬件定制开发
+  </h1>
+  <p class="text-lg opacity-90">51/STM32/物联网/毕设项目 · 上百套成熟案例 · 阿段工作室</p>
+</section>
+
+<!--分类筛选-->
+<section class="py-8 text-center">
+  <div class="max-w-7xl mx-auto px-4">
+    <button class="filter-btn filter-active px-5 py-2 rounded-full m-1 bg-gray-200" data-all>全部案例</button>
+    <button class="filter-btn px-5 py-2 rounded-full m-1 bg-gray-200" data-cat="c51">51单片机</button>
+    <button class="filter-btn px-5 py-2 rounded-full m-1 bg-gray-200" data-cat="stm32">STM32</button>
+    <button class="filter-btn px-5 py-2 rounded-full m-1 bg-gray-200" data-cat="iot">物联网WiFi蓝牙</button>
+    <button class="filter-btn px-5 py-2 rounded-full m-1 bg-gray-200" data-cat="smart">智能测控家居</button>
+  </div>
+</section>
+
+<!--作品展示 无限新增-->
+<section id="works" class="max-w-7xl mx-auto px-4 pb-16">
+  <div class="grid grid-cols-1 sm:cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+    <!--案例1-->
+    <div class="work-card bg-white rounded-lg overflow-hidden transition-all duration-300 card-hover" data-tag="c51">
+      <img src="https://picsum.photos/400/300?random=1" class="w-full h-48 object-cover">
+      <div class="p-4">
+        <h3 class="font-bold text-lg mb-2">51单片机温湿度检测报警系统</h3>
+        <div class="space-x-1">
+          <span class="bg-blue/10 text-blue text-xs px-2 py-1 rounded">51单片机</span>
+          <span class="bg-blue/10 text-blue text-xs px-2 py-1 rounded">DHT11</span>
+        </div>
+        <p class="text-sm text-gray-500 mt-3">采集温湿度、LCD显示、阈值声光报警、稳定可靠</p>
+      </div>
+    </div>
+
+    <!--案例2-->
+    <div class="work-card bg-white rounded-lg overflow-hidden transition-all duration-300 card-hover" data-tag="stm32">
+      <img src="https://picsum.photos/400/300?random=2" class="w-full h-48 object-cover">
+      <div class="p-4">
+        <h3 class="font-bold text-lg mb-2">STM32智能垃圾分类控制系统</h3>
+        <div class="space-x-1">
+          <span class="bg-blue/10 text-blue text-xs px-2 py-1 rounded">STM32</span>
+          <span class="bg-blue/10 text-blue text-xs px-2 py-1 rounded">自动分拣</span>
+        </div>
+        <p class="text-sm text-gray-500 mt-3">红外传感识别、舵机自动分类、智能翻盖提示</p>
+      </div>
+    </div>
+
+    <!--案例3-->
+    <div class="work-card bg-white rounded-lg overflow-hidden transition-all duration-300 card-hover" data-tag="iot">
+      <img src="https://picsum.photos/400/300?random=3" class="w-full h-48 object-cover">
+      <div class="p-4">
+        <h3 class="font-bold text-lg mb-2">ESP8266物联网环境监测终端</h3>
+        <div class="space-x-1">
+          <span class="bg-blue/10 text-blue text-xs px-2 py-1 rounded">WiFi物联网</span>
+          <span class="bg-blue/10 text-blue text-xs px-2 py-1 rounded">远程APP</span>
+        </div>
+        <p class="text-sm text-gray-500 mt-3">数据云端上传、手机远程查看、超限推送提醒</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!--服务介绍-->
+<section id="service" class="bg-white py-16">
+  <div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-2xl font-bold text-center text-main mb-10">阿段工作室 · 接单服务范围</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="border p-6 rounded-lg shadow-sm">
+        <i class="fa fa-graduation-cap text-3xl text-blue mb-4"></i>
+        <h3 class="font-bold text-lg mb-2">高校毕设定制</h3>
+        <p>电子、自动化、物联网专业单片机全套毕业设计，包通过答辩</p>
+      </div>
+      <div class="border p-6 rounded-lg shadow-sm">
+        <i class="fa fa-cogs text-3xl text-blue mb-4"></i>
+        <h3 class="font-bold text-lg mb-2">软硬件全套开发</h3>
+        <p>原理图、PCB绘制、程序编写、实物焊接调试、功能优化</p>
+      </div>
+      <div class="border p-6 rounded-lg shadow-sm">
+        <i class="fa fa-wifi text-3xl text-blue mb-4"></i>
+        <h3 class="font-bold text-lg mb-2">物联网智能项目</h3>
+        <p>蓝牙、WiFi、NB模块、云端平台、手机APP联动开发</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--关于我-->
+<section id="about" class="py-16 max-w-7xl mx-auto px-4">
+  <div class="bg-white p-8 rounded-lg shadow">
+    <h2 class="text-2xl font-bold text-center text-main mb-6">关于阿段工作室</h2>
+    <p class="leading-8">
+      你好，我是阿段，专注单片机嵌入式项目设计多年，拥有上百套成熟实物案例，
+      长期承接全国各大院校电子毕设、课设、竞赛项目、小型商用智能硬件开发。
+      支持按需定制、功能修改、资料配套、一对一调试答疑，诚信靠谱，售后保障。
+      选择阿段单片机，让你的项目更专业、更省心！
+    </p>
+  </div>
+</section>
+
+<!--联系方式 自己改成你的微信电话-->
+<section id="contact" class="bg-main text-white py-16">
+  <div class="max-w-7xl mx-auto px-4 text-center">
+    <h2 class="text-2xl font-bold mb-8">阿段工作室 · 立即咨询</h2>
+    <div class="text-lg space-y-3">
+      <p><i class="fa fa-wechat mr-2"></i>微信：stm32v1</p>
+      <p><i class="fa fa-phone mr-2"></i>QQ：1628295095</p>
+      <p><i class="fa fa-envelope mr-2"></i>邮箱：1628295095@qq.com</p>
+      <p class="mt-6 text-sm opacity-80">阿段单片机 · 专业定制 · 免费估价 · 方案讲解</p>
+    </div>
+  </div>
+</section>
+
+<!--底部-->
+<footer class="bg-gray-900 text-white text-center py-4 text-sm">
+  ©2025-2026 阿段单片机 | 阿段工作室 版权所有
+</footer>
+
+<!--筛选JS-->
+<script>
+const btns=document.querySelectorAll('.filter-btn');
+const cards=document.querySelectorAll('.work-card');
+btns.forEach(btn=>{
+  btn.onclick=()=>{
+    btns.forEach(b=>b.classList.remove('filter-active'));
+    btn.classList.add('filter-active');
+    let type=btn.getAttribute('data-all')?'all':btn.getAttribute('data-cat');
+    cards.forEach(c=>{
+      if(type==='all'||c.getAttribute('data-tag')===type){
+        c.style.display='block';
+      }else{
+        c.style.display='none';
+      }
+    })
+  }
+})
+</script>
+
+</body>
+</html>
