@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阿段单片机设计 - 电子设计开发</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .contact {
+            margin-top: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .contact a {
+            color: #fef08a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* 分类导航 */
+        .filter-section {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .filter-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #1e3a8a;
+            border-left: 4px solid #3b82f6;
+            padding-left: 1rem;
+        }
+
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 0.5rem 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .tag:hover, .tag.active {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        /* 作品展示区 */
+        .projects-container {
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-video {
+            width: 100%;
+            height: 200px;
+            border: none;
+        }
+
+        .project-info {
+            padding: 1.2rem;
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #1e3a8a;
+        }
+
+        .project-desc {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-tag {
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .btn-detail {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: background 0.3s ease;
+        }
+
+        .btn-detail:hover {
+            background: #1e40af;
+        }
+
+        /* 视频详情页样式（单独页面可复用） */
+        .project-detail {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .detail-video {
+            width: 100%;
+            height: 500px;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .detail-info h2 {
+            font-size: 1.8rem;
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+        }
+
+        .detail-info p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+
+        /* 页脚 */
+        footer {
+            background: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            .projects-container {
+                grid-template-columns: 1fr;
+            }
+            .detail-video {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <h1>阿段单片机设计</h1>
+        <p>专业电子设计开发 | 实物定制/成品购买/技术资料</p>
+        <div class="contact">
+    联系方式：<a href="javascript:void(0)">微信1：stm32v1</a> &nbsp;&nbsp; <a href="javascript:void(0)">微信2：stm32v2</a>
+</div>
+    </header>
+
+    <!-- 分类筛选区 -->
+    <section class="filter-section">
+        <h2 class="filter-title">项目分类</h2>
+        <div class="filter-tags">
+            <span class="tag active" data-filter="all">全部</span>
+            <span class="tag" data-filter="stm32">STM32</span>
+            <span class="tag" data-filter="51">51单片机</span>
+            <span class="tag" data-filter="esp32">ESP32</span>
+            <span class="tag" data-filter="lora">LoRa</span>
+            <span class="tag" data-filter="wifi">WiFi/蓝牙</span>
+            <span class="tag" data-filter="vision">视觉识别</span>
+            <span class="tag" data-filter="car">智能小车</span>
+            <span class="tag" data-filter="detect">检测类</span>
+            <span class="tag" data-filter="home">居家智能</span>
+        </div>
+    </section>
+
+    <!-- 作品展示区 -->
+    <section class="projects-container">
+        <!-- 项目1：STM32 RFID牲畜饮水监控 -->
+        <div class="project-card" data-tags="stm32,detect,rfid">
+            <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=115806931255888&bvid=BV18cvhBdERR&cid=35071591100&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+            <div class="project-info">
+                <h3 class="project-title">STM32的RFID牲畜饮水次数监控系统（开源）</h3>
+                <p class="project-desc">实时视频监控牲畜健康状态，RFID识别个体，LCD显示、阈值声光报警，稳定可靠</p>
+                <div class="project-tags">
+                    <span class="project-tag">STM32</span>
+                    <span class="project-tag">RFID</span>
+                    <span class="project-tag">检测类</span>
+                </div>
+                <a href="projects/rfid-detail.html" class="btn-detail">查看详情</a>
+            </div>
+        </div>
+
+        <!-- 项目2：STM32 LoRa宿舍限电监控 -->
+        <div class="project-card" data-tags="stm32,lora,power">
+            <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=115801982043446&bvid=BV1epvsB7E2L&cid=35054489342&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+            <div class="project-info">
+                <h3 class="project-title">STM32的LoRa宿舍限电监测系统（开源）</h3>
+                <p class="project-desc">LoRa远程监控宿舍用电，数据云端上传、手机远程查看、超限推送提醒</p>
+                <div class="project-tags">
+                    <span class="project-tag">STM32</span>
+                    <span class="project-tag">LoRa</span>
+                    <span class="project-tag">电源类</span>
+                </div>
+                <a href="#project2-detail" class="btn-detail">查看详情</a>
+            </div>
+        </div>
+
+        <!-- 项目3：STM32 智能快递柜 -->
+        <div class="project-card" data-tags="stm32,home,control">
+            <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=115745224722182&bvid=BV1pxqfBcEM8&cid=34838087994&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+            <div class="project-info">
+                <h3 class="project-title">STM32的家用外卖快递柜系统（开源）</h3>
+                <p class="project-desc">STM32智能快递柜系统演示，支持自动开关、取件提醒、远程控制</p>
+                <div class="project-tags">
+                    <span class="project-tag">STM32</span>
+                    <span class="project-tag">居家智能</span>
+                    <span class="project-tag">智能控制</span>
+                </div>
+                <a href="#project3-detail" class="btn-detail">查看详情</a>
+            </div>
+        </div>
+
+        <!-- 项目4：STM32 智能干果仓库 -->
+        <div class="project-card" data-tags="stm32,detect,wifi">
+            <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=115694003815687&bvid=BV1Fim4B8EMn&cid=34634009965&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+            <div class="project-info">
+                <h3 class="project-title">STM32的智能干果仓库（开源）</h3>
+                <p class="project-desc">手机远程控制仓库环境，温湿度实时监测、自动通风、超限报警</p>
+                <div class="project-tags">
+                    <span class="project-tag">STM32</span>
+                    <span class="project-tag">WiFi</span>
+                    <span class="project-tag">检测类</span>
+                </div>
+                <a href="#project4-detail" class="btn-detail">查看详情</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2026 阿段单片机设计 | 电子设计开发 实物定制/成品购买/技术资料</p>
+        <div class="contact">
+        联系方式：
+        <span style="color:#ffd700; font-weight:bold;">微信1：stm32v1</span> &nbsp;&nbsp;
+        <span style="color:#ffd700; font-weight:bold;">微信2：stm32v2</span>
+        </div>
+    </footer>
+
+    <!-- 分类筛选JS -->
+    <script>
+        // 分类筛选功能
+        const tags = document.querySelectorAll('.filter-tags .tag');
+        const cards = document.querySelectorAll('.project-card');
+
+        tags.forEach(tag => {
+            tag.addEventListener('click', () => {
+                // 切换激活状态
+                tags.forEach(t => t.classList.remove('active'));
+                tag.classList.add('active');
+
+                const filter = tag.dataset.filter;
+                // 筛选项目
+                cards.forEach(card => {
+                    const cardTags = card.dataset.tags;
+                    if (filter === 'all' || cardTags.includes(filter)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
